@@ -9,7 +9,6 @@ spl_autoload_register(function ($class) {
     }
 });
 
-
 /**
  * En déclarant la variable $jeu, je :
  * - initialise la session
