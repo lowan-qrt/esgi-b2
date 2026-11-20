@@ -1,55 +1,97 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 int main(void)
 {
     /*
-     * Exercice 1 : Saisie sécurisée
-     * Demandez un âge avec fgets et sscanf, refusez les saisies invalides.
+     * EXERCICE 1 : ligne par ligne
+     * Ouvrir data.txt, affichez chaque ligne avec fgets, comptez-les, fermez le fichier.
      */
+    // FILE *file = fopen("text.txt", "r");
+    // if (file == NULL)
+    // {
+    //     printf("Erreur lors de l'ouverture du fichier.\n");
+    //     return EXIT_FAILURE;
+    // }
+    //
+    // char ligne[256];
+    // while (fgets(ligne, sizeof(ligne), file) != NULL) printf("%s", ligne);
+    //
+    // if (ferror(file)) printf("Error lors de la fermeture du fichier.\n");
+    //
+    // fclose(file);
+
     /*
-    char ligne[5];
+     * EXERCICE 2 : écrire
+     * Créer result.txt, demandez un nom et un âge, écrivez Nom: ALice, Age: 22
+     */
+    // FILE *file = fopen("result.txt", "w");
+    // if (file == NULL)
+    // {
+    //     printf("Erreur lors de l'ouverture du fichier.\n");
+    //     return EXIT_FAILURE;
+    // }
+    //
+    // char input[256];
+    // printf("Saisissez une entrée : \n");
+    // scanf(&input);
+    //
+    // if (fgets(input, sizeof(input), stdin) == NULL)
+    // {
+    //     printf("Erreur lors de la lecture.\n");
+    //     fclose(file);
+    //     return EXIT_FAILURE;
+    // }
+    //
+    // fputs(input, file);
+    // fclose(file);
+
+    /*
+     * EXERCICE 3 : fscanf
+     * Lisez des entrées Alice 22, Bob 19, Eve 42 dans une boucle
+     */
+    FILE *file = fopen("people.txt", "r");
+    if (file == NULL)
+    {printf("Erreur lors de l'ouverture du fichier.\n");return EXIT_FAILURE;
+    }
+
+    char nom[64];
     int age;
+    int count = 0;
 
-    printf("Entrez votre âge : ");
+    while (fscanf(file, "%63s %d", nom, &age) == 2)
+    {
+        printf("Nom: %s, Age: %d\n", nom, age);
+        count++;
+    }
 
-    if (fgets(ligne, sizeof(ligne), stdin) != NULL) {
-        if (sscanf(ligne, "%d", &age) == 1) {
-            if (age >= 100 || age <= 0) {
-                printf("L'âge est trop grand ou trop petit.\n");
-            } else
-            {
-                printf("Vous avez %d ans.\n", age);
-            }
-        } else {
-            printf("L'âge n'est pas correct.\n");
-        }
-    }*/
+    printf("%d personne(s) lue(s).\n", count);
+    fclose(file);
+
+
 
     /*
-     * Exercice 2 : Découpage
-     * Découper "pomme,orange,banane,fraise" avec strtok et afficher chaque fruit.
+     * EXERCICE 4 : erreurs
+     * Lisez avec fgetc et signalez la fin (feof) ou une erreur (ferror), puis clezarerr
      */
-    /*
-    char fruits[] = "pomme,orange,banane,fraise";
-    char *mot = strtok(fruits, ",");
-    while (mot != NULL) {
-        printf("%s ", mot);
-        mot = strtok(NULL, ",");
-    }*/
 
-    /*
-     * Exercice 3 : Analyse
-     * Extrayez le prénom, l'âge et la ville de "Linus 55 Nantes" avec sscanf
-     */
-    char firstname[10];
-    int age;
-    char city[10];
+    FILE *file = fopen("people.txt", "r");
+    if (file == NULL)
+    {
+        printf("Erreur lors de l'ouverture du fichier.\n");
+        return EXIT_FAILURE;
+    }
 
-    char ligne[] = "Linus 55 Nantes";
-    printf("Nombre de mots trouvés : %d\n", sscanf(ligne, "%s%d%s", &firstname, &age, &city));
-    printf("%s %d %s", firstname, age, city);
+    int c;
+        while ((c = fgetc(file)) != EOF) putchar(c);
+
+    if (feof(file)) printf("Fin du fichier atteinte.\n");
+    else if (ferror(file)) printf("Erreur de lecture.\n");
+
+    clearerr(file);
+    printf("Après clearerr : feof=%d, ferror=%d\n", feof(file) != 0, ferror(file) != 0);
+
+    fclose(file);
 
     return EXIT_SUCCESS;
 }
