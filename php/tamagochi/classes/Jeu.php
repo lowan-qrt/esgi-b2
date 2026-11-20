@@ -1,236 +1,185 @@
 <?php
 
-use Animaux\Animal;
-use Provisions\Coca;
-use Provisions\Eau;
-use Provisions\Hamburger;
-use Provisions\Pasteque;
+use Enum\Action;
+use Provision\Coca;
+use Provision\Eau;
+use Provision\Hamburger;
+use Provision\Pasteque;
 
-class Jeu
-{
-    private static Jeu|null $instance = null;
+class Jeu {
+
+    const NB_POINTS = 3;
+
+    private static $instance = null;
+
+    private int $jours;
+    private int $points;
     private array $animaux;
     private array $provisions;
-    private int $points;
-
     private array $messages;
 
-    /**
-    * - initialise la session
-    * - récupère (si c'est présent) la liste des animaux et des provisions
-    */
-    private function __construct()
+    private function __construct() 
     {
-        session_start();
-
-        // ici, j'ai un tableau $_SESSION qui contient peut etre des animaux
-        $this->animaux = $_SESSION['animaux'] ?? [];
-        $this->provisions = $_SESSION['provisions'] ?? [];
-        $this->points = $_SESSION['points'] ?? 3;
-        $this->messages = $_SESSION['messages'] ?? [];
+        $this->jours = 0;
+        $this->points = self::NB_POINTS;
+        $this->animaux = [];
+        $this->provisions = [];
+        $this->messages = [];
     }
 
-    public static function getInstance(): Jeu
+    public static function getInstance()
     {
-        if (Jeu::$instance === null) {
-            Jeu::$instance = new Jeu();
+        if (self::$instance === null) {
+            self::$instance = $_SESSION['jeu'] ?? new self();
         }
 
-        return Jeu::$instance;
+        return self::$instance;
     }
 
-    // executer action
-    public function executeAction() 
+    public function getAnimaux()
     {
-        if (isset($_GET['action'])) {
-
-            $action = $_GET['action'];
-            
-            switch ($action) {
-
-                case 'creerAnimal':
-                    $this->actionCreerAnimal();
-                    break;
-
-                case 'nourrirAnimal':
-                    $this->actionNourrirAnimal();
-                    break;
-
-                case 'soignerAnimal':
-                    $this->actionSoignerAnimal();
-                    break;
-
-                case 'caresserAnimal':
-                    $this->actionCaresserAnimal();
-                    break;
-
-                case 'rechercherProvisions':
-                    $this->actionRechercherProvisions();
-                    break;
-
-                case 'armageddon':
-                    $this->actionArmageddon();
-                    break;
-
-                case 'nuit':
-                    $this->actionNuit();
-                    break;
-            }
-
-            $this->sauvegarde();
-            $this->recharge();
-        }
+        return $this->animaux;
     }
 
-    // afficher interface
-    public function afficheInterface() 
+    public function getMessages()
     {
-        require 'interface.php';
-
-        $this->videMessages();
-        $this->sauvegarde();
+        return $this->messages;
     }
 
-    public function ajouteAnimal(Animal $animal)
+    public function getProvisions()
     {
-        $this->animaux[] = $animal;
+        return $this->provisions;
     }
 
-    public function ajouteMessage($message)
+    public function getPoints()
     {
-        $this->messages[] = $message;
+        return $this->points;
     }
 
-    public function videMessages()
+    public function creerMessage(string $texte)
+    {
+        $this->messages[] = $texte;
+    }
+
+    public function supprimerMessages()
     {
         $this->messages = [];
     }
 
-    private function sauvegarde()
+    public function rechercheProvision()
     {
-        $_SESSION['animaux'] = $this->animaux;
-        $_SESSION['provisions'] = $this->provisions;
-        $_SESSION['points'] = $this->points;
-        $_SESSION['messages'] = $this->messages;
-    }
+        $tirage = rand(0, 100);
 
-    private function recharge()
-    {
-        header('Location: index.php');
-        exit();
-    }
+        $provision = match (true) {
+            $tirage <= 30   => new Pasteque(),
+            $tirage <= 50   => new Hamburger(),
+            $tirage <= 80   => new Coca(),
+            $tirage <= 90   => new Eau(),
+            default         => null,
+        };
 
-    // nourrir, caresser, ...
-
-    private function actionNuit()
-    {
-        if ($this->points == 0) {
-
-            // Faire dormir chaque animal
-
-            foreach ($this->animaux as $animal) {
-                $animal->dormir();
-            }
-
-            $this->points = 3;
-        }
-    }
-
-    private function actionRechercherProvisions()
-    {
-        if ($this->points >= 1) {
+        if (isset($provision)) {
+            $this->provisions[uniqid()] = $provision;
+            $this->creerMessage('Incroyable, tu as trouvé ' . $provision->getNomAvecArticle());
             
-            $this->points--;
-
-            $aleatoire = rand(0, 100);
-
-            if ($aleatoire <= 30) {
-                $this->provisions[] = new Pasteque;
-            } elseif ($aleatoire <= 50) {
-                $this->provisions[] = new Hamburger;
-            } elseif ($aleatoire <= 80) {
-                $this->provisions[] = new Coca;
-            } elseif ($aleatoire <= 90) {
-                $this->provisions[] = new Eau;
-            }
+        } else {
+            $this->creerMessage('Pas de bol, loser');
         }
     }
 
-    private function actionCreerAnimal()
+    public function creerAnimal(string $nom)
     {
-        if ($this->points >= 1) {
-
-            $this->points--;
-
-            $nom = $_GET['nom'];
-            $animal = new Animal($nom);
-            $this->ajouteAnimal($animal);
-
-            $this->messages[] = "L'animal $nom a bien été créé.";
-        }
+        $this->animaux[uniqid()] = new Animal($nom);
     }
 
-    private function actionSoignerAnimal()
+    public function nourrirAnimal(string $id_provision, string $id_animal)
     {
-        if ($this->points >= 3) {
+        if (isset($this->provisions[$id_provision]) && isset($this->animaux[$id_animal])) {
+            $provision = $this->provisions[$id_provision];
+            $animal = $this->animaux[$id_animal];
 
-            $id = $_GET['id'];
-            $animal = $this->animaux[$id];
-
-            if ($animal->estVivant()) {
-                
-                $this->points-= 3;
-                
-                $animal->soigner();
-            }
+            $animal->consommer($provision);
             
+            unset($this->provisions[$id_provision]);
         }
     }
 
-    private function actionCaresserAnimal()
+    public function soignerAnimal(string $id_animal)
     {
-        if ($this->points >= 2) {
+        if (isset($this->animaux[$id_animal])) {
+            $this->animaux[$id_animal]->soigner();
+        }
+    }
 
-            $id = $_GET['id'];
-            $animal = $this->animaux[$id];
+    public function caresserAnimal(string $id_animal)
+    {
+        if (isset($this->animaux[$id_animal])) {
+            $this->animaux[$id_animal]->caresser();
+        }
+    }
+    
 
-            if ($animal->estVivant()) {
+    public function aAssezDePoints(int $nombre): bool
+    {
+        return $nombre <= $this->points;
+    }
+
+    public function consommerPoints(int $nombre)
+    {
+        $this->points -= $nombre;
+    }
+
+    public function dodo()
+    {
+        $this->jours++;
+        $this->points = self::NB_POINTS;
+
+        foreach ($this->animaux as $animal) {
+            $animal->vieillir();
+        }
+    }
+
+    public function fait(Action $action)
+    {
+        if ($this->aAssezDePoints($action->points())) {
+
+            switch ($action->value) {
+
+                case Action::Reset->value:
+                    unset($_SESSION['jeu']);
+                    break;
+
+                case Action::Dormir->value:
+                    $this->dodo();
+                    break;
+
+                case Action::ChercherProvision->value:
+                    $this->rechercheProvision();
+                    break;
+
+                case Action::CreerAnimal->value:
+                    $this->creerAnimal($_POST['nom']);
+                    break;
+
+                case Action::NourrirAnimal->value:
+                    $id_provision = $_POST['provision'];
+                    $id_animal = $_POST['animal'];
+
+                    $this->nourrirAnimal($id_provision, $id_animal);
+                    break;
+
+                case Action::SoignerAnimal->value:
+                    $this->soignerAnimal($_GET['animal']);
+                    break;
                 
-                $this->points-= 2;
-                
-                $animal->caresser();
+
+                case Action::CaresserAnimal->value:
+                    $this->caresserAnimal($_GET['animal']);
+                    break;
             }
-            
+
+            $this->consommerPoints($action->points());
         }
     }
-
-    private function actionNourrirAnimal()
-    {
-        if ($this->points >= 1) {
-
-            $id = $_GET['id'];
-            $idProvision = $_GET['idProvision'];
-            $animal = $this->animaux[$id];
-            $provision = $this->provisions[$idProvision];
-
-            if ($animal->estVivant()) {
-                
-                $this->points--;
-                
-                $animal->nourrir($provision);
-
-                unset($this->provisions[$idProvision]);
-            }
-            
-        }
-    }
-
-    private function actionArmageddon()
-    {
-        $this->animaux = [];
-        $this->provisions = [];
-        $this->points = 3;
-    }
-
 
 }

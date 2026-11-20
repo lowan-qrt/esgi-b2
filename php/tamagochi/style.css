@@ -1,0 +1,110 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    background: #f7f7f8;
+    color: #222;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    background: #fff;
+    border-bottom: 1px solid #e2e2e5;
+}
+
+header h1 {
+    margin: 0 auto 0 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.points { color: #666; }
+.points strong { color: #222; }
+
+form { display: flex; gap: .5rem; }
+
+input[type="text"] {
+    padding: .45rem .7rem;
+    border: 1px solid #d0d0d5;
+    border-radius: 4px;
+    font: inherit;
+}
+
+button, .btn {
+    padding: .45rem .9rem;
+    border: 1px solid #222;
+    border-radius: 4px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    color: #fff;
+    background: #222;
+    display: inline-block;
+}
+
+.btn-secondaire {
+    color: #222;
+    background: #fff;
+    border-color: #d0d0d5;
+}
+
+button:hover, .btn:hover { opacity: .8; }
+
+main > section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.vide {
+    grid-column: 1 / -1;
+    color: #888;
+}
+
+.carte {
+    padding: 1rem 1.2rem;
+    border: 1px solid #e2e2e5;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.carte.mort { opacity: .45; }
+
+.carte h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.infos {
+    margin: .2rem 0 1rem;
+    color: #888;
+    font-size: .85rem;
+}
+
+.stat { margin-bottom: .55rem; }
+
+.stat-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .2rem;
+    font-size: .8rem;
+    color: #555;
+}
+
+.jauge {
+    height: 4px;
+    background: #ececef;
+}
+
+.jauge div {
+    height: 100%;
+    background: #222;
+}
