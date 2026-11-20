@@ -1,19 +1,41 @@
 <?php
+
+// AUTOLOAD
+
+use Enum\Action;
+
 spl_autoload_register(function ($class) {
-
     $class = str_replace('\\', DIRECTORY_SEPARATOR, $class);
-    $filename = __DIR__ . DIRECTORY_SEPARATOR . 'classes' . DIRECTORY_SEPARATOR . $class . '.php';
 
-    if (file_exists($filename)) {
-        require $filename;
+    $file = __DIR__ . '/classes/' . $class . '.php';
+
+    if (file_exists($file)) {
+        require $file;
     }
 });
 
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+// RETROUVER LE CONTEXTE
 
-$jeu = Game::getInstance();
+session_start();
 
-$jeu->getAction();
+$jeu = Jeu::getInstance();
 
-$jeu->displayInterface();
+// soit AFFICHAGE / soit GESTION DES ACTIONS
+
+if (isset($_GET['action'])) {
+
+    $action = Action::get($_GET['action']);
+
+    $jeu->fait($action);
+
+    header('Location: index.php');
+    exit();
+} else {
+    require('display.php');
+    $jeu->supprimerMessages();
+}
+
+
+// SAUVEGARDER LE CONTEXTE
+
+$_SESSION['jeu'] = $jeu;

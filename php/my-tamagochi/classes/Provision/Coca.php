@@ -1,0 +1,13 @@
+<?php
+
+namespace Provision;
+
+class Coca extends Provision {
+
+    public function __construct()
+    {
+        $this->impactSoif = -10;
+        $this->impactHumeur = 30;
+        $this->nom = '🥤';
+    }
+}

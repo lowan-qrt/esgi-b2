@@ -1,0 +1,14 @@
+<?php
+
+namespace Provision;
+
+class Hamburger extends Provision {
+
+    public function __construct()
+    {
+        $this->impactFaim = -100;
+        $this->impactSoif = 30;
+        $this->impactSante = -10;
+        $this->nom = '🍔';
+    }
+}

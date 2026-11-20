@@ -1,0 +1,5 @@
+- comment on retire/ajoute des points de vie (idem autres stats)
+- comment on augmente les tours ?
+- comment on utilise les points ?
+- comment on les nourrit ? etc...
+- comment on gère la nuit ?
