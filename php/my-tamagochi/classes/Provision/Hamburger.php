@@ -10,5 +10,6 @@ class Hamburger extends Provision {
         $this->impactSoif = 30;
         $this->impactSante = -10;
         $this->nom = '🍔';
+        $this->chancePourri = 4;
     }
 }

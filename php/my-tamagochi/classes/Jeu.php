@@ -5,6 +5,7 @@ use Provision\Coca;
 use Provision\Eau;
 use Provision\Hamburger;
 use Provision\Pasteque;
+use Maladie;
 
 class Jeu {
 
@@ -17,6 +18,7 @@ class Jeu {
     private array $animaux;
     private array $provisions;
     private array $messages;
+    private array $maladies = [];
 
     private function __construct() 
     {
@@ -25,6 +27,15 @@ class Jeu {
         $this->animaux = [];
         $this->provisions = [];
         $this->messages = [];
+        $this->maladies = [
+            new Maladie("hyperglycémie", 0, 10, -10),
+            new Maladie("cholestérol", 0, 5, -5),
+            new Maladie("carrie", -5, 0, -15),
+            new Maladie("ballonnements", -10, 0, -10),
+            new Maladie("indigestion", -15, 0, -10),
+            new Maladie("diarrhée", 0, 15, -10),
+            new Maladie("parasites", 15, 0, -15),
+        ];
     }
 
     public static function getInstance()

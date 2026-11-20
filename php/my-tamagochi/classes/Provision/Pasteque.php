@@ -10,5 +10,6 @@ class Pasteque extends Provision {
         $this->impactSoif = -30;
         $this->nom = '🍉';
         $this->masculin = false;
+        $this->chancePourri = 2;
     }
 }

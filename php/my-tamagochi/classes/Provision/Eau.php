@@ -10,5 +10,6 @@ class Eau extends Provision {
         $this->impactHumeur = -20;
         $this->nom = '💧';
         $this->masculin = false;
+        $this->chancePourri = 1;
     }
 }

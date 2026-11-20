@@ -3,13 +3,15 @@
 namespace Provision;
 
 abstract class Provision {
-
     protected int $impactFaim = 0;
     protected int $impactSoif = 0;
     protected int $impactSante = 0;
     protected int $impactHumeur = 0;
     protected string $nom;
     protected bool $masculin = true;
+    protected float $chancePourri;
+
+    public function __construct(protected array $maladiesPossibles) {}
 
     public function getNom(): string
     {
@@ -39,5 +41,10 @@ abstract class Provision {
     public function getImpactHumeur()
     {
         return $this->impactHumeur;
+    }
+
+    public function getChancePourri(): float
+    {
+        return $this->chancePourri;
     }
 }

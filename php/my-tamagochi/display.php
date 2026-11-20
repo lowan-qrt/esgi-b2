@@ -6,7 +6,7 @@
     <title>Tamagotchi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
-<body>
+<body class="user-select-none">
     <header class="container d-flex flex-wrap align-items-center gap-3 py-3 mb-3 border-bottom">
         <h1 class="h4 mb-0 me-auto">Tamagochi</h1>
 
@@ -28,12 +28,15 @@
     </header>
 
     <main class="container">
-
         <?php foreach($jeu->getMessages() as $message): ?>
             <div class="alert theme-info" role="alert"><p><?= $message ?></p></div>
         <?php endforeach; ?>
 
+        <?php include('ui/pharmacie.php'); ?>
+
         <section class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-3 mb-4">
+            <h2 class="h4 mb-0">Animaux</h2>
+
             <?php if (empty($jeu->getAnimaux())): ?>
                 <p class="text-secondary">Aucun animal pour l'instant.</p>
             <?php endif; ?>
@@ -120,7 +123,6 @@
                 </article>
             <?php endforeach; ?>
         </section>
-
     </main>
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 </body>

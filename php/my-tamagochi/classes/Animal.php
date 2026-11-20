@@ -1,9 +1,9 @@
 <?php
 
 use Provision\Provision;
+use Maladie;
 
 class Animal {
-
     private string $nom;
     private int $faim;
     private int $soif;
@@ -11,6 +11,7 @@ class Animal {
     private int $humeur;
     private int $age;
     private bool $vivant;
+    private bool $malade;
 
     public function __construct(string $nom)
     {
@@ -21,6 +22,7 @@ class Animal {
         $this->sante = 100;
         $this->age = 0;
         $this->vivant = true;
+        $this->malade = false;
     }
 
     public function getNom(): string
@@ -58,6 +60,16 @@ class Animal {
         return $this->vivant;
     }
 
+    public function getMalade(): bool
+    {
+        return $this->malade;
+    }
+
+    public function setMalade(bool $malade): void
+    {
+        $this->malade = $malade;
+    }
+
     private function modifierCaracteristique(string $caracteristique, int $impact)
     {
         $this->$caracteristique += $impact;
@@ -78,10 +90,18 @@ class Animal {
 
     public function consommer(Provision $provision)
     {
-        $this->modifierCaracteristique('faim', $provision->getImpactFaim());
-        $this->modifierCaracteristique('soif', $provision->getImpactSoif());
-        $this->modifierCaracteristique('humeur', $provision->getImpactHumeur());
-        $this->modifierCaracteristique('sante', $provision->getImpactSante());
+        // Si la provision est pourrie
+        if ($provision->getChancePourri() == rand(1, 10)) {
+            if ($this->getMalade()) $this->setMalade(true);
+
+
+        } else {
+            $this->modifierCaracteristique('faim', $provision->getImpactFaim());
+            $this->modifierCaracteristique('soif', $provision->getImpactSoif());
+            $this->modifierCaracteristique('humeur', $provision->getImpactHumeur());
+            $this->modifierCaracteristique('sante', $provision->getImpactSante());
+        }
+
     }
 
     public function vieillir()
