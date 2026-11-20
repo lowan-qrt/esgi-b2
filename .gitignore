@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# PHP / Composer
+vendor/
+
+# Environnement et secrets
+.env
+.env.*
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
