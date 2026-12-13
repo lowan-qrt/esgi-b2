@@ -1,136 +1,143 @@
+<?php
+use Enum\Action;
+
+$peutCreer     = $jeu->aAssezDePoints(Action::CreerAnimal->points());
+$peutChercher  = $jeu->aAssezDePoints(Action::ChercherProvision->points());
+$peutNourrir   = $jeu->aAssezDePoints(Action::NourrirAnimal->points());
+$peutCaresser  = $jeu->aAssezDePoints(Action::CaresserAnimal->points());
+$peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
+?>
 <!DOCTYPE html>
-<html lang="fr" data-bs-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tamagotchi</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
-<body class="user-select-none">
-    <header class="container d-flex flex-wrap align-items-center gap-3 py-3 mb-3 border-bottom">
-        <h1 class="h4 mb-0 me-auto">Tamagochi</h1>
+<body class="bg-light">
 
-        <span class="text-secondary"><strong class="text-body"><?= $jeu->getPoints() ?></strong> point(s)</span>
+    <nav class="navbar bg-white border-bottom mb-3">
+        <div class="container-fluid gap-3">
+            <span class="navbar-brand mb-0 h1">Tamagotchi</span>
 
-        <span class="text-secondary">Niveau <strong class="text-body"><?= $jeu->getNiveau() ?></strong> (<?= $jeu->getExperienceDansNiveau() ?>/<?= Jeu::XP_PAR_NIVEAU ?> exp)</span>
+            <span class="badge text-bg-primary fs-6"><?= $jeu->getPoints() ?> point(s)</span>
+            <span class="badge text-bg-secondary fs-6">Niveau <?= $jeu->getNiveau() ?> (<?= $jeu->getExperienceDansNiveau() ?>/<?= Jeu::XP_PAR_NIVEAU ?> exp)</span>
 
-        <?php if ($jeu->aAssezDePoints(Enum\Action::CreerAnimal->points())): ?>
-            <form class="d-flex gap-2" action="index.php?action=<?= Enum\Action::CreerAnimal->value ?>" method="post">
-                <input type="text" class="form-control" name="nom" placeholder="Nom" required>
-                <button type="submit" class="btn-solid theme-primary">Créer (<?= Enum\Action::CreerAnimal->points() ?> pt)</button>
-            </form>
-        <?php endif; ?>
-
-        <?php if ($jeu->aAssezDePoints(Enum\Action::ChercherProvision->points())): ?>
-            <a class="btn-solid theme-primary" href="index.php?action=<?= Enum\Action::ChercherProvision->value ?>">Recherche provision (<?= Enum\Action::ChercherProvision->points() ?> pt)</a>
-        <?php endif; ?>
-
-        <a class="btn-solid theme-info" href="index.php?action=<?= Enum\Action::Dormir->value ?>">C'est la nuit</a>
-        <a class="btn-outline theme-secondary" href="index.php?action=<?= Enum\Action::Reset->value ?>">Reset</a>
-    </header>
-
-    <main class="container">
-        <?php foreach($jeu->getMessages() as $message): ?>
-            <div class="alert theme-info" role="alert"><p><?= $message ?></p></div>
-        <?php endforeach; ?>
-
-        <?php include('ui/pharmacie.php'); ?>
-
-        <section class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-3 mb-4">
-            <h2 class="h4 mb-0">Animaux</h2>
-
-            <?php if (empty($jeu->getAnimaux())): ?>
-                <p class="text-secondary">Aucun animal pour l'instant.</p>
+            <?php if ($peutCreer): ?>
+                <form class="d-flex gap-2 me-auto" action="index.php?action=<?= Action::CreerAnimal->value ?>" method="post">
+                    <input type="text" class="form-control" name="nom" placeholder="Nom de l'animal" required>
+                    <button type="submit" class="btn btn-primary text-nowrap">Créer (<?= Action::CreerAnimal->points() ?> pt)</button>
+                </form>
+            <?php else: ?>
+                <span class="me-auto"></span>
             <?php endif; ?>
 
-            <?php foreach ($jeu->getAnimaux() as $id_animal => $animal): ?>
-                <article class="col">
-                <div class="card h-100 <?= $animal->estVivant() ? '' : 'opacity-50' ?>">
-                <div class="card-body">
-                    <div class="d-flex align-items-center gap-2">
-                        <h2 class="card-title h5 mb-0"><?= $animal->getNom() ?></h2>
-                        <?php if ($animal->getMalade()): ?>
-                            <span class="badge badge-subtle theme-danger">Malade · <?= $animal->getMaladie()->getNom() ?></span>
-                        <?php endif; ?>
-                    </div>
-                    <p class="text-secondary small mb-3">
-                        <?= $animal->getAge() ?> jour(s)<?= $animal->estVivant() ? '' : ' · mort' ?>
-                    </p>
+            <?php if ($peutChercher): ?>
+                <a class="btn btn-outline-primary" href="index.php?action=<?= Action::ChercherProvision->value ?>">Chercher une provision (<?= Action::ChercherProvision->points() ?> pt)</a>
+            <?php endif; ?>
+            <a class="btn btn-dark" href="index.php?action=<?= Action::Dormir->value ?>">C'est la nuit</a>
+            <a class="btn btn-outline-danger" href="index.php?action=<?= Action::Reset->value ?>">Reset</a>
+        </div>
+    </nav>
 
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small text-secondary mb-1">
-                            <span>Faim</span>
-                            <span><?= $animal->getFaim() ?></span>
-                        </div>
-                        <div class="progress" role="progressbar" aria-valuenow="<?= $animal->getFaim() ?>" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar theme-warning" style="width: <?= $animal->getFaim() ?>%"></div>
-                        </div>
-                    </div>
+    <div class="container-fluid">
 
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small text-secondary mb-1">
-                            <span>Soif</span>
-                            <span><?= $animal->getSoif() ?></span>
-                        </div>
-                        <div class="progress" role="progressbar" aria-valuenow="<?= $animal->getSoif() ?>" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar theme-info" style="width: <?= $animal->getSoif() ?>%"></div>
-                        </div>
-                    </div>
+        <?php foreach ($jeu->getMessages() as $message): ?>
+            <div class="alert alert-info py-2"><?= htmlspecialchars($message) ?></div>
+        <?php endforeach; ?>
 
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small text-secondary mb-1">
-                            <span>Humeur</span>
-                            <span><?= $animal->getHumeur() ?></span>
-                        </div>
-                        <div class="progress" role="progressbar" aria-valuenow="<?= $animal->getHumeur() ?>" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar theme-accent" style="width: <?= $animal->getHumeur() ?>%"></div>
-                        </div>
-                    </div>
+        <div class="row">
 
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between small text-secondary mb-1">
-                            <span>Santé</span>
-                            <span><?= $animal->getSante() ?></span>
-                        </div>
-                        <div class="progress" role="progressbar" aria-valuenow="<?= $animal->getSante() ?>" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar theme-success" style="width: <?= $animal->getSante() ?>%"></div>
-                        </div>
-                    </div>
+            <!-- Animaux -->
+            <div class="col-9">
+                <h2 class="h5">Animaux</h2>
 
-                    <div>
-                        
-                        <div>
-                            <?php if (! empty($jeu->getProvisions())): ?>
-                                <form class="d-flex gap-2 mt-3" action="index.php?action=<?= Enum\Action::NourrirAnimal->value ?>" method="post">
-                                    <input type="hidden" name="animal" value="<?=  $id_animal ?>">
-                                    <select class="form-control" name="provision">
-                                    <?php foreach ($jeu->getProvisions() as $id_provision => $provision): ?>
-                                        <option value="<?= $id_provision ?>"><?= $provision->getNom() ?></option>
+                <?php if (empty($jeu->getAnimaux())): ?>
+                    <p class="text-secondary">Aucun animal pour l'instant.</p>
+                <?php endif; ?>
+
+                <div class="row row-cols-3 g-3">
+                    <?php foreach ($jeu->getAnimaux() as $id_animal => $animal): ?>
+                        <div class="col">
+                            <div class="card h-100 <?= $animal->estVivant() ? '' : 'opacity-50' ?>">
+                                <div class="card-body">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <h3 class="h5 mb-0"><?= htmlspecialchars($animal->getNom()) ?></h3>
+                                        <?php if ($animal->getMalade()): ?>
+                                            <span class="badge text-bg-danger">Malade · <?= $animal->getMaladie()->getNom() ?></span>
+                                        <?php endif; ?>
+                                        <?php if (!$animal->estVivant()): ?>
+                                            <span class="badge text-bg-dark">Mort</span>
+                                        <?php endif; ?>
+                                    </div>
+                                    <p class="text-secondary small"><?= $animal->getAge() ?> jour(s)</p>
+
+                                    <?php
+                                    $stats = [
+                                        ['Faim', $animal->getFaim(), 'warning'],
+                                        ['Soif', $animal->getSoif(), 'info'],
+                                        ['Humeur', $animal->getHumeur(), 'primary'],
+                                        ['Santé', $animal->getSante(), 'success'],
+                                    ];
+                                    ?>
+                                    <?php foreach ($stats as [$libelle, $valeur, $couleur]): ?>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="small" style="width: 60px"><?= $libelle ?></span>
+                                            <div class="progress flex-grow-1" style="height: 10px">
+                                                <div class="progress-bar bg-<?= $couleur ?>" style="width: <?= $valeur ?>%"></div>
+                                            </div>
+                                            <span class="small text-end" style="width: 30px"><?= $valeur ?></span>
+                                        </div>
                                     <?php endforeach; ?>
-                                    </select>
-                                    <button type="submit" class="btn-solid theme-success">Nourrir (<?= Enum\Action::NourrirAnimal->points() ?> pt)</button>
-                                </form>
-                            <?php endif; ?>
+
+                                </div>
+
+                                <?php if ($animal->estVivant()): ?>
+                                    <div class="card-footer bg-white">
+                                        <?php if (!empty($jeu->getProvisions())): ?>
+                                            <form class="d-flex gap-2 mb-2" action="index.php?action=<?= Action::NourrirAnimal->value ?>" method="post">
+                                                <input type="hidden" name="animal" value="<?= $id_animal ?>">
+                                                <select class="form-select" name="provision">
+                                                    <?php foreach ($jeu->getProvisions() as $id_provision => $provision): ?>
+                                                        <option value="<?= $id_provision ?>"><?= $provision->getNom() ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>
+                                                <button type="submit" class="btn btn-success text-nowrap" <?= $peutNourrir ? '' : 'disabled' ?>>Nourrir (<?= Action::NourrirAnimal->points() ?> pt)</button>
+                                            </form>
+                                        <?php endif; ?>
+
+                                        <div class="d-flex gap-2">
+                                            <a class="btn btn-outline-primary btn-sm <?= $peutCaresser ? '' : 'disabled' ?>" href="index.php?action=<?= Action::CaresserAnimal->value ?>&animal=<?= $id_animal ?>">Caresser (<?= Action::CaresserAnimal->points() ?> pt)</a>
+                                            <a class="btn btn-outline-danger btn-sm <?= $peutSoigner ? '' : 'disabled' ?>" href="index.php?action=<?= Action::SoignerAnimal->value ?>&animal=<?= $id_animal ?>">Soigner (<?= Action::SoignerAnimal->points() ?> pt)</a>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
-                        <div class="d-flex gap-2 mt-2">
-                            <a href="index.php?action=<?= Enum\Action::CaresserAnimal->value ?>&animal=<?= $id_animal ?>" class="btn-outline theme-accent">Caresser (<?= Enum\Action::CaresserAnimal->points() ?> pt)</a>
-                            <a href="index.php?action=<?= Enum\Action::SoignerAnimal->value ?>&animal=<?= $id_animal ?>" class="btn-outline theme-danger">Soigner (<?= Enum\Action::SoignerAnimal->points() ?> pt)</a>
-                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <!-- Colonne de droite -->
+            <div class="col-3">
+                <h2 class="h5">Provisions</h2>
+                <div class="card mb-3">
+                    <div class="card-body fs-2">
+                        <?php if (empty($jeu->getProvisions())): ?>
+                            <span class="fs-6 text-secondary">Aucune provision.</span>
+                        <?php endif; ?>
+                        <?php foreach ($jeu->getProvisions() as $provision): ?>
+                            <?= $provision->getNom() ?>
+                        <?php endforeach; ?>
                     </div>
                 </div>
-                </div>
-                </article>
-            <?php endforeach; ?>
-        </section>
 
-        <section class="row row-cols-2 sm:row-cols-3 lg:row-cols-6 g-3 mb-4">
-            <?php foreach ($jeu->getProvisions() as $id => $provision): ?>
-                <article class="col">
-                    <div class="card card-body"><h2 class="h6 mb-0"><?= $provision->getNom() ?></h2></div>
-                </article>
-            <?php endforeach; ?>
-        </section>
-    </main>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+                <?php include('ui/pharmacie.php'); ?>
+            </div>
+
+        </div>
+    </div>
+
 </body>
 </html>
