@@ -14,11 +14,11 @@ class Jeu {
     const XP_PAR_NIVEAU = 100;
     const NIVEAU_MALADIES = 3;
     const PIECES_PAR_NUIT = 10;
-    const PIECES_PAR_DIZAINE = 100;
+    const PIECES_PAR_DIZAINE = 50;
     const CHANCE_TRESOR = 70;
     const XP_TRESOR = 30;
-    const PRIX_MEDICAMENT = 30;
-    const PRIX_BOOST = 20;
+    const PRIX_MEDICAMENT = 80;
+    const PRIX_BOOST = 40;
 
     private static $instance = null;
 
