@@ -4,6 +4,7 @@ $objets = [
     [Enum\Action::AcheterBoostFaim,   'Boost faim',   'Faim à 0.',                       Jeu::PRIX_BOOST],
     [Enum\Action::AcheterBoostSoif,   'Boost soif',   'Soif à 0.',                       Jeu::PRIX_BOOST],
     [Enum\Action::AcheterBoostHumeur, 'Boost humeur', 'Humeur à 100.',                   Jeu::PRIX_BOOST],
+    [Enum\Action::AcheterBoostFertilite, 'Boost fertilité', 'Fertilité à 100.',            Jeu::PRIX_BOOST],
 ];
 
 $vivants = array_filter($jeu->getAnimaux(), fn($animal) => $animal->estVivant());

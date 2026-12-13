@@ -13,6 +13,7 @@ enum Action:string {
     case AcheterBoostFaim = 'acheter-boost-faim';
     case AcheterBoostSoif = 'acheter-boost-soif';
     case AcheterBoostHumeur = 'acheter-boost-humeur';
+    case AcheterBoostFertilite = 'acheter-boost-fertilite';
     case Dormir         = 'dormir';
     case Reset          = 'reset';
 

@@ -1,7 +1,7 @@
 <?php
 use Enum\Action;
 
-$peutCreer     = $jeu->aAssezDePoints(Action::CreerAnimal->points());
+$peutCreer     = $jeu->aAssezDePoints(Action::CreerAnimal->points()) && $jeu->aDeLaPlace();
 $peutChercher  = $jeu->aAssezDePoints(Action::ChercherProvision->points());
 $peutNourrir   = $jeu->aAssezDePoints(Action::NourrirAnimal->points());
 $peutCaresser  = $jeu->aAssezDePoints(Action::CaresserAnimal->points());
@@ -52,7 +52,7 @@ $peutTresor    = $jeu->aAssezDePoints(Action::ChercherTresor->points());
 
             <!-- Animaux -->
             <div class="col-9">
-                <h2 class="h5">Animaux</h2>
+                <h2 class="h5">Animaux (<?= $jeu->getNbAnimauxVivants() ?>/<?= Jeu::MAX_ANIMAUX ?>)</h2>
 
                 <?php if (empty($jeu->getAnimaux())): ?>
                     <p class="text-secondary">Aucun animal pour l'instant.</p>
@@ -81,11 +81,12 @@ $peutTresor    = $jeu->aAssezDePoints(Action::ChercherTresor->points());
                                         ['Soif', $animal->getSoif(), 'info'],
                                         ['Humeur', $animal->getHumeur(), 'primary'],
                                         ['Santé', $animal->getSante(), 'success'],
+                                        ['Fertilité', $animal->getFertilite(), 'secondary'],
                                     ];
                                     ?>
                                     <?php foreach ($stats as [$libelle, $valeur, $couleur]): ?>
                                         <div class="d-flex align-items-center gap-2 mb-1">
-                                            <span class="small" style="width: 60px"><?= $libelle ?></span>
+                                            <span class="small" style="width: 70px"><?= $libelle ?></span>
                                             <div class="progress flex-grow-1" style="height: 10px">
                                                 <div class="progress-bar bg-<?= $couleur ?>" style="width: <?= $valeur ?>%"></div>
                                             </div>

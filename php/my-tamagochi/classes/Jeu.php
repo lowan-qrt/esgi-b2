@@ -9,6 +9,7 @@ use Provision\Pasteque;
 class Jeu {
 
     const NB_POINTS = 3;
+    const MAX_ANIMAUX = 6;
     const XP_PAR_ANIMAL = 20;
     const XP_PAR_NIVEAU = 100;
     const NIVEAU_MALADIES = 3;
@@ -141,9 +142,25 @@ class Jeu {
         }
     }
 
-    public function creerAnimal(string $nom)
+    public function getNbAnimauxVivants(): int
     {
+        return count(array_filter($this->animaux, fn(Animal $animal) => $animal->estVivant()));
+    }
+
+    public function aDeLaPlace(): bool
+    {
+        return $this->getNbAnimauxVivants() < self::MAX_ANIMAUX;
+    }
+
+    public function creerAnimal(string $nom): bool
+    {
+        if (!$this->aDeLaPlace()) {
+            return false;
+        }
+
         $this->animaux[uniqid()] = new Animal($nom);
+
+        return true;
     }
 
     public function nourrirAnimal(string $id_provision, string $id_animal)
@@ -265,7 +282,7 @@ class Jeu {
         } else {
             $this->pieces -= self::PRIX_BOOST;
             $animal->booster($caracteristique);
-            $this->creerMessage('Boost acheté : ' . $caracteristique . ' de ' . $animal->getNom() . ' améliorée.');
+            $this->creerMessage('Boost acheté pour ' . $animal->getNom() . '.');
         }
     }
 
@@ -308,8 +325,8 @@ class Jeu {
                     break;
 
                 case Action::CreerAnimal->value:
-                    if (isset($_POST['nom'])) {
-                        $this->creerAnimal($_POST['nom']);
+                    if (isset($_POST['nom']) && !$this->creerAnimal($_POST['nom'])) {
+                        $this->creerMessage('Il y a déjà ' . self::MAX_ANIMAUX . ' animaux vivants.');
                     }
                     break;
 
@@ -352,6 +369,12 @@ class Jeu {
                 case Action::AcheterBoostHumeur->value:
                     if (isset($_POST['animal'])) {
                         $this->acheterBoost('humeur', $_POST['animal']);
+                    }
+                    break;
+
+                case Action::AcheterBoostFertilite->value:
+                    if (isset($_POST['animal'])) {
+                        $this->acheterBoost('fertilite', $_POST['animal']);
                     }
                     break;
 

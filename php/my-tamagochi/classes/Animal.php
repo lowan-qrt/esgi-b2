@@ -5,12 +5,16 @@ use Provision\Provision;
 class Animal {
     const FATIGUE_TRESOR = 10;
     const HUMEUR_TRESOR = 20;
+    const FERTILITE_PAR_NUIT = 5;
+    const FERTILITE_SI_MALADE = -10;
+    const FERTILITE_NAISSANCE = -30;
 
     private string $nom;
     private int $faim;
     private int $soif;
     private int $sante;
     private int $humeur;
+    private int $fertilite = 50;
     private int $age;
     private bool $vivant;
     private ?Maladie $maladie = null;
@@ -44,6 +48,11 @@ class Animal {
     public function getHumeur(): int
     {
         return $this->humeur;
+    }
+
+    public function getFertilite(): int
+    {
+        return $this->fertilite;
     }
 
     public function getSante(): int
@@ -104,10 +113,10 @@ class Animal {
         $this->modifierCaracteristique('soif', self::FATIGUE_TRESOR);
     }
 
-    // faim et soif à 0, humeur à 100
+    // faim et soif à 0, humeur et fertilité à 100
     public function booster(string $caracteristique): void
     {
-        $this->$caracteristique = ($caracteristique == 'humeur') ? 100 : 0;
+        $this->$caracteristique = in_array($caracteristique, ['faim', 'soif']) ? 0 : 100;
     }
 
     public function rejouir()
@@ -184,11 +193,21 @@ class Animal {
 
             // il a 10 jours ?
 
+            // la fertilité remonte chaque nuit, sauf si l'animal est malade
+
+            if ($this->vivant) {
+                $this->modifierCaracteristique('fertilite', $this->getMalade() ? self::FERTILITE_SI_MALADE : self::FERTILITE_PAR_NUIT);
+            }
+
             if ($this->age > 10 && $this->vivant) {
-                if (rand(1, 5) == 5) {
+                // chance de naissance en % = fertilité x 0,4 (50 -> 20 %, 100 -> 40 %)
+                if (rand(1, 100) <= $this->fertilite * 0.4) {
                     $jeu = Jeu::getInstance();
 
-                    $jeu->creerAnimal($this->nom . ' Junior');
+                    if ($jeu->creerAnimal($this->nom . ' Junior')) {
+                        $this->modifierCaracteristique('fertilite', self::FERTILITE_NAISSANCE);
+                        $jeu->creerMessage($this->nom . ' a eu un petit !');
+                    }
                 }
             }
         }
