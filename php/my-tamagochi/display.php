@@ -50,7 +50,6 @@ $peutTresor    = $jeu->aAssezDePoints(Action::ChercherTresor->points());
 
         <div class="row">
 
-            <!-- Animaux -->
             <div class="col-9">
                 <h2 class="h5">Animaux (<?= $jeu->getNbAnimauxVivants() ?>/<?= Jeu::MAX_ANIMAUX ?>)</h2>
 
@@ -123,7 +122,6 @@ $peutTresor    = $jeu->aAssezDePoints(Action::ChercherTresor->points());
                 </div>
             </div>
 
-            <!-- Colonne de droite -->
             <div class="col-3">
                 <h2 class="h5">Provisions</h2>
                 <div class="card mb-3">

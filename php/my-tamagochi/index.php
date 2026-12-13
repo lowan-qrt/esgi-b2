@@ -40,6 +40,6 @@ if (isset($_GET['action'])) {
 }
 
 
-// SAUVEGARDER LE CONTEXTE
+// ON SAUVEGARDE LE CONTXTE
 
 $_SESSION['jeu'] = $jeu;

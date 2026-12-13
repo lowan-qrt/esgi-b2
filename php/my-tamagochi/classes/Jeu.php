@@ -215,7 +215,6 @@ class Jeu {
             $this->animaux[$id_animal]->caresser();
         }
     }
-    
 
     public function aAssezDePoints(int $nombre): bool
     {
@@ -236,7 +235,7 @@ class Jeu {
         if ($this->getNiveau() > $niveauAvant) {
             $this->creerMessage('Niveau ' . $this->getNiveau() . ' atteint !');
 
-            // bonus à chaque dizaine de niveaux franchie (10, 20, 30...)
+            // bonus à chaque dizaine de niveaux franchi (10, 20, 30 etc)
             for ($niveau = $niveauAvant + 1; $niveau <= $this->getNiveau(); $niveau++) {
                 if ($niveau % 10 == 0) {
                     $this->pieces += self::PIECES_PAR_DIZAINE;

@@ -113,7 +113,6 @@ class Animal {
         $this->modifierCaracteristique('soif', self::FATIGUE_TRESOR);
     }
 
-    // faim et soif à 0, humeur et fertilité à 100
     public function booster(string $caracteristique): void
     {
         $this->$caracteristique = in_array($caracteristique, ['faim', 'soif']) ? 0 : 100;
@@ -123,7 +122,6 @@ class Animal {
     {
         $this->modifierCaracteristique('humeur', self::HUMEUR_TRESOR);
     }
-
 
     public function consommer(Provision $provision, bool $maladiesActives = true): bool
     {
@@ -192,7 +190,6 @@ class Animal {
             }
 
             // il a 10 jours ?
-
             // la fertilité remonte chaque nuit, sauf si l'animal est malade
 
             if ($this->vivant) {
@@ -200,7 +197,7 @@ class Animal {
             }
 
             if ($this->age > 10 && $this->vivant) {
-                // chance de naissance en % = fertilité x 0,4 (50 -> 20 %, 100 -> 40 %)
+                // chances de naissance en % = fertilite * 0,4
                 if (rand(1, 100) <= $this->fertilite * 0.4) {
                     $jeu = Jeu::getInstance();
 
