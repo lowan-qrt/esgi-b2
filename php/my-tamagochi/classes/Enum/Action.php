@@ -8,6 +8,7 @@ enum Action:string {
     case CaresserAnimal = 'caresser-animal';
     case CreerAnimal    = 'creer-animal';
     case ChercherProvision = 'chercher-provision';
+    case ChercherTresor = 'chercher-tresor';
     case Dormir         = 'dormir';
     case Reset          = 'reset';
 
@@ -23,6 +24,7 @@ enum Action:string {
             self::CaresserAnimal    => 2,
             self::CreerAnimal       => 1,
             self::ChercherProvision => 1,
+            self::ChercherTresor    => 2,
             default                 => 0,
         };
     }

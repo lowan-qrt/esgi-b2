@@ -3,6 +3,9 @@
 use Provision\Provision;
 
 class Animal {
+    const FATIGUE_TRESOR = 10;
+    const HUMEUR_TRESOR = 20;
+
     private string $nom;
     private int $faim;
     private int $soif;
@@ -93,6 +96,17 @@ class Animal {
     public function caresser()
     {
         $this->modifierCaracteristique('humeur', rand(0, 30));
+    }
+
+    public function fatiguer()
+    {
+        $this->modifierCaracteristique('faim', self::FATIGUE_TRESOR);
+        $this->modifierCaracteristique('soif', self::FATIGUE_TRESOR);
+    }
+
+    public function rejouir()
+    {
+        $this->modifierCaracteristique('humeur', self::HUMEUR_TRESOR);
     }
 
 

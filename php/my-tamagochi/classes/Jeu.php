@@ -14,6 +14,8 @@ class Jeu {
     const NIVEAU_MALADIES = 3;
     const PIECES_PAR_NUIT = 10;
     const PIECES_PAR_DIZAINE = 100;
+    const CHANCE_TRESOR = 70;
+    const XP_TRESOR = 30;
 
     private static $instance = null;
 
@@ -179,22 +181,11 @@ class Jeu {
         $this->points -= $nombre;
     }
 
-    public function dodo()
+    public function gagnerExperience(int $xp)
     {
-        $this->jours++;
-        $this->points = self::NB_POINTS;
-
         $niveauAvant = $this->getNiveau();
 
-        $this->pieces += self::PIECES_PAR_NUIT;
-
-        foreach ($this->animaux as $animal) {
-            $animal->vieillir();
-
-            if ($animal->estVivant()) {
-                $this->experience += self::XP_PAR_ANIMAL;
-            }
-        }
+        $this->experience += $xp;
 
         if ($this->getNiveau() > $niveauAvant) {
             $this->creerMessage('Niveau ' . $this->getNiveau() . ' atteint !');
@@ -211,6 +202,49 @@ class Jeu {
                 $this->creerMessage('Attention : les provisions peuvent maintenant rendre vos animaux malades.');
             }
         }
+    }
+
+    public function chercherTresor(string $id_animal)
+    {
+        if (!isset($this->animaux[$id_animal]) || !$this->animaux[$id_animal]->estVivant()) {
+            return;
+        }
+
+        $animal = $this->animaux[$id_animal];
+
+        $animal->fatiguer();
+
+        if (rand(1, 100) <= self::CHANCE_TRESOR) {
+            $pieces = rand(10, 40);
+
+            $this->pieces += $pieces;
+            $animal->rejouir();
+
+            $this->creerMessage($animal->getNom() . ' a trouvé un trésor : +' . $pieces . ' pièces et +' . self::XP_TRESOR . ' exp !');
+            $this->gagnerExperience(self::XP_TRESOR);
+        } else {
+            $this->creerMessage($animal->getNom() . ' n\'a rien trouvé...');
+        }
+    }
+
+    public function dodo()
+    {
+        $this->jours++;
+        $this->points = self::NB_POINTS;
+
+        $this->pieces += self::PIECES_PAR_NUIT;
+
+        $xp = 0;
+
+        foreach ($this->animaux as $animal) {
+            $animal->vieillir();
+
+            if ($animal->estVivant()) {
+                $xp += self::XP_PAR_ANIMAL;
+            }
+        }
+
+        $this->gagnerExperience($xp);
     }
 
     public function fait(Action $action)
@@ -246,6 +280,12 @@ class Jeu {
                 case Action::SoignerAnimal->value:
                     if (isset($_GET['animal'])) {
                         $this->soignerAnimal($_GET['animal']);
+                    }
+                    break;
+
+                case Action::ChercherTresor->value:
+                    if (isset($_GET['animal'])) {
+                        $this->chercherTresor($_GET['animal']);
                     }
                     break;
 

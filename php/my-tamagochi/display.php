@@ -6,6 +6,7 @@ $peutChercher  = $jeu->aAssezDePoints(Action::ChercherProvision->points());
 $peutNourrir   = $jeu->aAssezDePoints(Action::NourrirAnimal->points());
 $peutCaresser  = $jeu->aAssezDePoints(Action::CaresserAnimal->points());
 $peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
+$peutTresor    = $jeu->aAssezDePoints(Action::ChercherTresor->points());
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -17,20 +18,19 @@ $peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
 <body class="bg-light">
 
     <nav class="navbar bg-white border-bottom mb-3">
-        <div class="container-fluid gap-3">
+        <div class="container-fluid justify-content-start gap-3">
             <span class="navbar-brand mb-0 h1">Tamagotchi</span>
 
             <span class="badge text-bg-primary fs-6"><?= $jeu->getPoints() ?> point(s)</span>
             <span class="badge text-bg-warning fs-6"><?= $jeu->getPieces() ?> pièce(s)</span>
             <span class="badge text-bg-secondary fs-6">Niveau <?= $jeu->getNiveau() ?> (<?= $jeu->getExperienceDansNiveau() ?>/<?= Jeu::XP_PAR_NIVEAU ?> exp)</span>
 
+            <div class="d-flex gap-2 ms-auto">
             <?php if ($peutCreer): ?>
-                <form class="d-flex gap-2 me-auto" action="index.php?action=<?= Action::CreerAnimal->value ?>" method="post">
+                <form class="d-flex gap-2" action="index.php?action=<?= Action::CreerAnimal->value ?>" method="post">
                     <input type="text" class="form-control" name="nom" placeholder="Nom de l'animal" required>
                     <button type="submit" class="btn btn-primary text-nowrap">Créer (<?= Action::CreerAnimal->points() ?> pt)</button>
                 </form>
-            <?php else: ?>
-                <span class="me-auto"></span>
             <?php endif; ?>
 
             <?php if ($peutChercher): ?>
@@ -38,6 +38,7 @@ $peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
             <?php endif; ?>
             <a class="btn btn-dark" href="index.php?action=<?= Action::Dormir->value ?>">C'est la nuit</a>
             <a class="btn btn-outline-danger" href="index.php?action=<?= Action::Reset->value ?>">Reset</a>
+            </div>
         </div>
     </nav>
 
@@ -108,9 +109,10 @@ $peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
                                             </form>
                                         <?php endif; ?>
 
-                                        <div class="d-flex gap-2">
-                                            <a class="btn btn-outline-primary btn-sm <?= $peutCaresser ? '' : 'disabled' ?>" href="index.php?action=<?= Action::CaresserAnimal->value ?>&animal=<?= $id_animal ?>">Caresser (<?= Action::CaresserAnimal->points() ?> pt)</a>
-                                            <a class="btn btn-outline-danger btn-sm <?= $peutSoigner ? '' : 'disabled' ?>" href="index.php?action=<?= Action::SoignerAnimal->value ?>&animal=<?= $id_animal ?>">Soigner (<?= Action::SoignerAnimal->points() ?> pt)</a>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a class="btn btn-outline-primary btn-sm text-nowrap <?= $peutCaresser ? '' : 'disabled' ?>" href="index.php?action=<?= Action::CaresserAnimal->value ?>&animal=<?= $id_animal ?>">Caresser (<?= Action::CaresserAnimal->points() ?> pt)</a>
+                                            <a class="btn btn-outline-danger btn-sm text-nowrap <?= $peutSoigner ? '' : 'disabled' ?>" href="index.php?action=<?= Action::SoignerAnimal->value ?>&animal=<?= $id_animal ?>">Soigner (<?= Action::SoignerAnimal->points() ?> pt)</a>
+                                            <a class="btn btn-outline-warning btn-sm text-nowrap <?= $peutTresor ? '' : 'disabled' ?>" href="index.php?action=<?= Action::ChercherTresor->value ?>&animal=<?= $id_animal ?>">Trésor (<?= Action::ChercherTresor->points() ?> pt)</a>
                                         </div>
                                     </div>
                                 <?php endif; ?>
