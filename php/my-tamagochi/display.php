@@ -45,7 +45,12 @@
                 <article class="col">
                 <div class="card h-100 <?= $animal->estVivant() ? '' : 'opacity-50' ?>">
                 <div class="card-body">
-                    <h2 class="card-title h5 mb-0"><?= $animal->getNom() ?></h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 class="card-title h5 mb-0"><?= $animal->getNom() ?></h2>
+                        <?php if ($animal->getMalade()): ?>
+                            <span class="badge badge-subtle theme-danger">Malade</span>
+                        <?php endif; ?>
+                    </div>
                     <p class="text-secondary small mb-3">
                         <?= $animal->getAge() ?> jour(s)<?= $animal->estVivant() ? '' : ' · mort' ?>
                     </p>

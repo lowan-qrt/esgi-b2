@@ -50,4 +50,9 @@ abstract class Provision {
     {
         return $this->chancePourri;
     }
+
+    public function getMaladiesPossibles(): array
+    {
+        return $this->maladiesPossibles;
+    }
 }

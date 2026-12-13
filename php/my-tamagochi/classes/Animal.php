@@ -87,20 +87,23 @@ class Animal {
     }
 
 
-    public function consommer(Provision $provision)
+    public function consommer(Provision $provision): bool
     {
-        // Si la provision est pourrie
-        if ($provision->getChancePourri() == rand(1, 10)) {
-            if ($this->getMalade()) $this->setMalade(true);
+        // chancePourri = nombre de chances sur 10 que la provision soit pourrie
+        $estPourrie = rand(1, 10) <= $provision->getChancePourri();
 
+        if ($estPourrie) {
+            $this->setMalade(true);
 
-        } else {
-            $this->modifierCaracteristique('faim', $provision->getImpactFaim());
-            $this->modifierCaracteristique('soif', $provision->getImpactSoif());
-            $this->modifierCaracteristique('humeur', $provision->getImpactHumeur());
-            $this->modifierCaracteristique('sante', $provision->getImpactSante());
+            return true;
         }
 
+        $this->modifierCaracteristique('faim', $provision->getImpactFaim());
+        $this->modifierCaracteristique('soif', $provision->getImpactSoif());
+        $this->modifierCaracteristique('humeur', $provision->getImpactHumeur());
+        $this->modifierCaracteristique('sante', $provision->getImpactSante());
+
+        return false;
     }
 
     public function vieillir()
