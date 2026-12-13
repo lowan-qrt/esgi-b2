@@ -1,0 +1,25 @@
+ce que j'ai ajouté au projet:
+
+Ce qu'on avait vu ensemble
+1. Niveau du joueur
+   Chaque nuit, chaque animal vivant rapportes 20 d'expérience. Un niveau tous les 100
+2. Maladies
+   Elles arrivent à partir du niveau 3. Il y en à 7 (hyperglycémie, cholestérol, carie, ballonnements, indigestion, diarrhée, parasites). chacune change la faim, la soif et l'humeur chaque nuit, et fait baisser la santé : un animal malade peut mourrir
+3. Monnaie
+   10 pièces gagné chaque nuit, et 50 pièces de bonus à chaque dizaines de niveaux (10, 20, 30 etc).
+4. Action "chercher un trésor"
+   Coute 2 points. 70% de chances de trouver entre 10 et 40 pièces. L'animal est fatigué (+10 faim, +10 soif) qu'il trouve ou non. Si le trésor est trouvé: +20 d'humeur pour l'animal et +30 d'expérience
+5. Pharmacie
+   Se paye avec les pièces, ne coûte pas de points. On choisit l'animal :
+   - médicament (80 pièces) : guérit la maladie
+   - boost faim, soif, humeur et fertilité (40 pièces chacun)
+   Si l'animal n'est pas malade, le médicament est refusé
+
+
+des ptites modifs en plus :
+- Provisions pourries : chaque provision a un nombre de chances sur 10 d'être pourri (Hamburger 4, Pastèque 2, Coca et Eau 1). Un animal qui en mange tombe malade, avec une maladie propre à la provision. Avant le niveau 3, elle ne sont jamais pourries
+- Fertilité : nouvelle statistique pour chaque animal. Elle monte de 5 par nuit, baisse de 10 si l'animal est malade et de 30 après un petit. La chance d'avoir un petit dépend de la fertilité (50 de fertilité = 20% par nuit)
+- Maximum de 6 animaux vivants, avec le compteur (x/6) à côté de "Animaux". Un animal mort libères sa place
+- Noms numérotés : si le nom existe déjà, "Rex" devient "Rex (2)", "Rex (3)" Les petits s'appellent "Rex Junior", "Rex Junior (2)" et etc
+- Les boutons sont grisés quand il n'y as pas assez de points ou de pièces
+- Style refait avec claude sur bootstrap 5.3
