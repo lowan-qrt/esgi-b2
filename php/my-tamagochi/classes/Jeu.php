@@ -152,15 +152,42 @@ class Jeu {
         return $this->getNbAnimauxVivants() < self::MAX_ANIMAUX;
     }
 
+    private function nomDeBase(string $nom): string
+    {
+        return preg_replace('/ \(\d+\)$/', '', $nom);
+    }
+
     public function creerAnimal(string $nom): bool
     {
         if (!$this->aDeLaPlace()) {
             return false;
         }
 
+        // si le nom existe déjà x fois, on ajoute "(x+1)" comme ça pas de doublons visuel
+        $base = $this->nomDeBase($nom);
+        $nbMemeNom = 0;
+
+        foreach ($this->animaux as $animal) {
+            if ($this->nomDeBase($animal->getNom()) === $base) {
+                $nbMemeNom++;
+            }
+        }
+
+        if ($nbMemeNom > 0) {
+            $nom = $base . ' (' . ($nbMemeNom + 1) . ')';
+        }
+
         $this->animaux[uniqid()] = new Animal($nom);
 
         return true;
+    }
+
+    // "Rex" devient "Rex Junior" ou "Rex Junior (2)" selon els doublons
+    public function creerPetit(string $nomMere): bool
+    {
+        $base = preg_replace('/( Junior)+$/', '', $this->nomDeBase($nomMere));
+
+        return $this->creerAnimal($base . ' Junior');
     }
 
     public function nourrirAnimal(string $id_provision, string $id_animal)

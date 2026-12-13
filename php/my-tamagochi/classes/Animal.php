@@ -204,7 +204,7 @@ class Animal {
                 if (rand(1, 100) <= $this->fertilite * 0.4) {
                     $jeu = Jeu::getInstance();
 
-                    if ($jeu->creerAnimal($this->nom . ' Junior')) {
+                    if ($jeu->creerPetit($this->nom)) {
                         $this->modifierCaracteristique('fertilite', self::FERTILITE_NAISSANCE);
                         $jeu->creerMessage($this->nom . ' a eu un petit !');
                     }

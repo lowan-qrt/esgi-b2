@@ -1,6 +1,5 @@
 A faire :
 - refuser côté serveur les actions sur un animal mort (caresser, soigner, nourrir) : seul l'affichage cache les boutons
-- nom des bébés : "Rex Junior Junior" possible, garder "Rex Junior" ou numéroter ?
 - équilibrage à tester en vrai : fatigue du trésor, perte de santé des maladies, vitesse des niveaux
 - décider du sort de l'ancien dossier ../tamagochi
 
@@ -12,4 +11,5 @@ Fait :
 - chercher un trésor
 - pharmacie (médicament et boosts, achat avec des pièces)
 - fertilité et maximum de 6 animaux vivants
+- noms numérotés : "Rex (2)", et les bébés s'appellent "Rex Junior", "Rex Junior (2)"
 - affichage en Bootstrap 5.3
