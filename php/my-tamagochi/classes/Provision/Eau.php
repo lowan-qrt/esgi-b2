@@ -11,5 +11,6 @@ class Eau extends Provision {
         $this->nom = '💧';
         $this->masculin = false;
         $this->chancePourri = 1;
+        parent::__construct([]);
     }
 }

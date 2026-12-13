@@ -10,6 +10,6 @@ class Coca extends Provision {
         $this->impactHumeur = 30;
         $this->nom = '🥤';
         $this->chancePourri = 1;
-        parent::__construct($maladiesPossibles);
+        parent::__construct([]);
     }
 }

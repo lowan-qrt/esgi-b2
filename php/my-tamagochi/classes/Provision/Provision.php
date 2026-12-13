@@ -11,7 +11,10 @@ abstract class Provision {
     protected bool $masculin = true;
     protected float $chancePourri;
 
-    public function __construct(protected array $maladiesPossibles) {}
+    public function __construct(protected array $maladiesPossibles = [])
+    {
+
+    }
 
     public function getNom(): string
     {

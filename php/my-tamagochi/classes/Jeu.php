@@ -5,7 +5,6 @@ use Provision\Coca;
 use Provision\Eau;
 use Provision\Hamburger;
 use Provision\Pasteque;
-use Maladie;
 
 class Jeu {
 
@@ -30,7 +29,7 @@ class Jeu {
         $this->maladies = [
             new Maladie("hyperglycémie", 0, 10, -10),
             new Maladie("cholestérol", 0, 5, -5),
-            new Maladie("carrie", -5, 0, -15),
+            new Maladie("carie", -5, 0, -15),
             new Maladie("ballonnements", -10, 0, -10),
             new Maladie("indigestion", -15, 0, -10),
             new Maladie("diarrhée", 0, 15, -10),
@@ -169,28 +168,31 @@ class Jeu {
                     break;
 
                 case Action::CreerAnimal->value:
-                    $this->creerAnimal($_POST['nom']);
+                    if (isset($_POST['nom'])) {
+                        $this->creerAnimal($_POST['nom']);
+                    }
                     break;
 
                 case Action::NourrirAnimal->value:
-                    $id_provision = $_POST['provision'];
-                    $id_animal = $_POST['animal'];
-
-                    $this->nourrirAnimal($id_provision, $id_animal);
+                    if (isset($_POST['provision'], $_POST['animal'])) {
+                        $this->nourrirAnimal($_POST['provision'], $_POST['animal']);
+                    }
                     break;
 
                 case Action::SoignerAnimal->value:
-                    $this->soignerAnimal($_GET['animal']);
+                    if (isset($_GET['animal'])) {
+                        $this->soignerAnimal($_GET['animal']);
+                    }
                     break;
-                
 
                 case Action::CaresserAnimal->value:
-                    $this->caresserAnimal($_GET['animal']);
+                    if (isset($_GET['animal'])) {
+                        $this->caresserAnimal($_GET['animal']);
+                    }
                     break;
             }
 
             $this->consommerPoints($action->points());
         }
     }
-
 }

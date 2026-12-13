@@ -1,7 +1,6 @@
 <?php
 
 use Provision\Provision;
-use Maladie;
 
 class Animal {
     private string $nom;

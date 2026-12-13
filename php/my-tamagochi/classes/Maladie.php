@@ -1,7 +1,5 @@
 <?php
 
-use Animal;
-
 class Maladie
 {
     public function __construct(

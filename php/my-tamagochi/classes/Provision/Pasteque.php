@@ -11,5 +11,6 @@ class Pasteque extends Provision {
         $this->nom = '🍉';
         $this->masculin = false;
         $this->chancePourri = 2;
+        parent::__construct([]);
     }
 }

@@ -11,5 +11,6 @@ class Hamburger extends Provision {
         $this->impactSante = -10;
         $this->nom = '🍔';
         $this->chancePourri = 4;
+        parent::__construct([]);
     }
 }

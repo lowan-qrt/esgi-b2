@@ -25,6 +25,10 @@ $jeu = Jeu::getInstance();
 if (isset($_GET['action'])) {
 
     $action = Action::get($_GET['action']);
+    if ($action === null) {
+        header('Location: index.php');
+        exit();
+    }
 
     $jeu->fait($action);
 
