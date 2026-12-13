@@ -104,6 +104,12 @@ class Animal {
         $this->modifierCaracteristique('soif', self::FATIGUE_TRESOR);
     }
 
+    // faim et soif à 0, humeur à 100
+    public function booster(string $caracteristique): void
+    {
+        $this->$caracteristique = ($caracteristique == 'humeur') ? 100 : 0;
+    }
+
     public function rejouir()
     {
         $this->modifierCaracteristique('humeur', self::HUMEUR_TRESOR);

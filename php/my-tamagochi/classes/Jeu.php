@@ -16,6 +16,8 @@ class Jeu {
     const PIECES_PAR_DIZAINE = 100;
     const CHANCE_TRESOR = 70;
     const XP_TRESOR = 30;
+    const PRIX_MEDICAMENT = 30;
+    const PRIX_BOOST = 20;
 
     private static $instance = null;
 
@@ -227,6 +229,46 @@ class Jeu {
         }
     }
 
+    public function acheterMedicament(string $id_animal)
+    {
+        if (!isset($this->animaux[$id_animal])) {
+            return;
+        }
+
+        $animal = $this->animaux[$id_animal];
+
+        if ($this->pieces < self::PRIX_MEDICAMENT) {
+            $this->creerMessage('Pas assez de pièces.');
+        } elseif (!$animal->estVivant()) {
+            $this->creerMessage($animal->getNom() . ' est mort.');
+        } elseif (!$animal->getMalade()) {
+            $this->creerMessage($animal->getNom() . ' n\'est pas malade.');
+        } else {
+            $this->pieces -= self::PRIX_MEDICAMENT;
+            $animal->guerir();
+            $this->creerMessage($animal->getNom() . ' est guéri !');
+        }
+    }
+
+    public function acheterBoost(string $caracteristique, string $id_animal)
+    {
+        if (!isset($this->animaux[$id_animal])) {
+            return;
+        }
+
+        $animal = $this->animaux[$id_animal];
+
+        if ($this->pieces < self::PRIX_BOOST) {
+            $this->creerMessage('Pas assez de pièces.');
+        } elseif (!$animal->estVivant()) {
+            $this->creerMessage($animal->getNom() . ' est mort.');
+        } else {
+            $this->pieces -= self::PRIX_BOOST;
+            $animal->booster($caracteristique);
+            $this->creerMessage('Boost acheté : ' . $caracteristique . ' de ' . $animal->getNom() . ' améliorée.');
+        }
+    }
+
     public function dodo()
     {
         $this->jours++;
@@ -286,6 +328,30 @@ class Jeu {
                 case Action::ChercherTresor->value:
                     if (isset($_GET['animal'])) {
                         $this->chercherTresor($_GET['animal']);
+                    }
+                    break;
+
+                case Action::AcheterMedicament->value:
+                    if (isset($_POST['animal'])) {
+                        $this->acheterMedicament($_POST['animal']);
+                    }
+                    break;
+
+                case Action::AcheterBoostFaim->value:
+                    if (isset($_POST['animal'])) {
+                        $this->acheterBoost('faim', $_POST['animal']);
+                    }
+                    break;
+
+                case Action::AcheterBoostSoif->value:
+                    if (isset($_POST['animal'])) {
+                        $this->acheterBoost('soif', $_POST['animal']);
+                    }
+                    break;
+
+                case Action::AcheterBoostHumeur->value:
+                    if (isset($_POST['animal'])) {
+                        $this->acheterBoost('humeur', $_POST['animal']);
                     }
                     break;
 

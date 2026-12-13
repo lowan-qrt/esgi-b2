@@ -9,6 +9,10 @@ enum Action:string {
     case CreerAnimal    = 'creer-animal';
     case ChercherProvision = 'chercher-provision';
     case ChercherTresor = 'chercher-tresor';
+    case AcheterMedicament = 'acheter-medicament';
+    case AcheterBoostFaim = 'acheter-boost-faim';
+    case AcheterBoostSoif = 'acheter-boost-soif';
+    case AcheterBoostHumeur = 'acheter-boost-humeur';
     case Dormir         = 'dormir';
     case Reset          = 'reset';
 
