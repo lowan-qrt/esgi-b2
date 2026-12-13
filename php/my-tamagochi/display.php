@@ -21,6 +21,7 @@ $peutSoigner   = $jeu->aAssezDePoints(Action::SoignerAnimal->points());
             <span class="navbar-brand mb-0 h1">Tamagotchi</span>
 
             <span class="badge text-bg-primary fs-6"><?= $jeu->getPoints() ?> point(s)</span>
+            <span class="badge text-bg-warning fs-6"><?= $jeu->getPieces() ?> pièce(s)</span>
             <span class="badge text-bg-secondary fs-6">Niveau <?= $jeu->getNiveau() ?> (<?= $jeu->getExperienceDansNiveau() ?>/<?= Jeu::XP_PAR_NIVEAU ?> exp)</span>
 
             <?php if ($peutCreer): ?>

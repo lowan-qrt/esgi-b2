@@ -12,12 +12,15 @@ class Jeu {
     const XP_PAR_ANIMAL = 20;
     const XP_PAR_NIVEAU = 100;
     const NIVEAU_MALADIES = 3;
+    const PIECES_PAR_NUIT = 10;
+    const PIECES_PAR_DIZAINE = 100;
 
     private static $instance = null;
 
     private int $jours;
     private int $points;
     private int $experience = 0;
+    private int $pieces = 0;
     private array $animaux;
     private array $provisions;
     private array $messages;
@@ -68,6 +71,11 @@ class Jeu {
     public function getPoints()
     {
         return $this->points;
+    }
+
+    public function getPieces(): int
+    {
+        return $this->pieces;
     }
 
     public function getExperience(): int
@@ -178,6 +186,8 @@ class Jeu {
 
         $niveauAvant = $this->getNiveau();
 
+        $this->pieces += self::PIECES_PAR_NUIT;
+
         foreach ($this->animaux as $animal) {
             $animal->vieillir();
 
@@ -188,6 +198,14 @@ class Jeu {
 
         if ($this->getNiveau() > $niveauAvant) {
             $this->creerMessage('Niveau ' . $this->getNiveau() . ' atteint !');
+
+            // bonus à chaque dizaine de niveaux franchie (10, 20, 30...)
+            for ($niveau = $niveauAvant + 1; $niveau <= $this->getNiveau(); $niveau++) {
+                if ($niveau % 10 == 0) {
+                    $this->pieces += self::PIECES_PAR_DIZAINE;
+                    $this->creerMessage('Niveau ' . $niveau . ' : bonus de ' . self::PIECES_PAR_DIZAINE . ' pièces !');
+                }
+            }
 
             if ($this->getNiveau() == self::NIVEAU_MALADIES) {
                 $this->creerMessage('Attention : les provisions peuvent maintenant rendre vos animaux malades.');
