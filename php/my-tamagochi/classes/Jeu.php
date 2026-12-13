@@ -76,15 +76,23 @@ class Jeu {
         $this->messages = [];
     }
 
+    private function maladiesParNoms(array $noms): array
+    {
+        return array_values(array_filter(
+            $this->maladies,
+            fn(Maladie $maladie) => in_array($maladie->getNom(), $noms, true)
+        ));
+    }
+
     public function rechercheProvision()
     {
         $tirage = rand(0, 100);
 
         $provision = match (true) {
-            $tirage <= 30   => new Pasteque(),
-            $tirage <= 50   => new Hamburger(),
-            $tirage <= 80   => new Coca(),
-            $tirage <= 90   => new Eau(),
+            $tirage <= 30   => new Pasteque($this->maladiesParNoms(['diarrhée', 'ballonnements', 'parasites'])),
+            $tirage <= 50   => new Hamburger($this->maladiesParNoms(['cholestérol', 'indigestion', 'ballonnements'])),
+            $tirage <= 80   => new Coca($this->maladiesParNoms(['hyperglycémie', 'carie'])),
+            $tirage <= 90   => new Eau($this->maladiesParNoms(['parasites'])),
             default         => null,
         };
 

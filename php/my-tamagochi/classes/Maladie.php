@@ -40,12 +40,4 @@ class Maladie
     {
         return $this->coefImpactHumeur;
     }
-
-    /**
-     * @param \Animal $animal
-     * @return void
-     */
-    public function affecterMaladie(Animal $animal): void {
-        if (!$animal->setMalade(false));
-    }
 }

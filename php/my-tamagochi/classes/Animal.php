@@ -10,7 +10,7 @@ class Animal {
     private int $humeur;
     private int $age;
     private bool $vivant;
-    private bool $malade;
+    private ?Maladie $maladie = null;
 
     public function __construct(string $nom)
     {
@@ -21,7 +21,6 @@ class Animal {
         $this->sante = 100;
         $this->age = 0;
         $this->vivant = true;
-        $this->malade = false;
     }
 
     public function getNom(): string
@@ -61,12 +60,22 @@ class Animal {
 
     public function getMalade(): bool
     {
-        return $this->malade;
+        return $this->maladie !== null;
     }
 
-    public function setMalade(bool $malade): void
+    public function getMaladie(): ?Maladie
     {
-        $this->malade = $malade;
+        return $this->maladie;
+    }
+
+    public function tomberMalade(Maladie $maladie): void
+    {
+        $this->maladie = $maladie;
+    }
+
+    public function guerir(): void
+    {
+        $this->maladie = null;
     }
 
     private function modifierCaracteristique(string $caracteristique, int $impact)
@@ -89,11 +98,15 @@ class Animal {
 
     public function consommer(Provision $provision): bool
     {
-        // chancePourri = nombre de chances sur 10 que la provision soit pourrie
+        // chancePourri = nombre de chance sur 10 que la provision soit pourrie
         $estPourrie = rand(1, 10) <= $provision->getChancePourri();
 
         if ($estPourrie) {
-            $this->setMalade(true);
+            $maladies = $provision->getMaladiesPossibles();
+
+            if (!$this->getMalade() && !empty($maladies)) {
+                $this->tomberMalade($maladies[array_rand($maladies)]);
+            }
 
             return true;
         }
@@ -118,6 +131,15 @@ class Animal {
             $this->modifierCaracteristique('soif', rand(5, 15));
             $this->modifierCaracteristique('humeur', rand(-80, 80));
             
+            // effets de la maladie (chaque nuit)
+
+            if ($this->maladie !== null) {
+                $this->modifierCaracteristique('faim', $this->maladie->getImpactFaim());
+                $this->modifierCaracteristique('soif', $this->maladie->getImpactSoif());
+                $this->modifierCaracteristique('humeur', $this->maladie->getImpactHumeur());
+                $this->modifierCaracteristique('sante', -rand(5, 10));
+            }
+
             // mesure impact santé
 
             

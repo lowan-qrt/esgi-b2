@@ -48,7 +48,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <h2 class="card-title h5 mb-0"><?= $animal->getNom() ?></h2>
                         <?php if ($animal->getMalade()): ?>
-                            <span class="badge badge-subtle theme-danger">Malade</span>
+                            <span class="badge badge-subtle theme-danger">Malade · <?= $animal->getMaladie()->getNom() ?></span>
                         <?php endif; ?>
                     </div>
                     <p class="text-secondary small mb-3">
