@@ -9,11 +9,15 @@ use Provision\Pasteque;
 class Jeu {
 
     const NB_POINTS = 3;
+    const XP_PAR_ANIMAL = 20;
+    const XP_PAR_NIVEAU = 100;
+    const NIVEAU_MALADIES = 3;
 
     private static $instance = null;
 
     private int $jours;
     private int $points;
+    private int $experience = 0;
     private array $animaux;
     private array $provisions;
     private array $messages;
@@ -66,6 +70,26 @@ class Jeu {
         return $this->points;
     }
 
+    public function getExperience(): int
+    {
+        return $this->experience;
+    }
+
+    public function getNiveau(): int
+    {
+        return intdiv($this->experience, self::XP_PAR_NIVEAU) + 1;
+    }
+
+    public function getExperienceDansNiveau(): int
+    {
+        return $this->experience % self::XP_PAR_NIVEAU;
+    }
+
+    public function maladiesActives(): bool
+    {
+        return $this->getNiveau() >= self::NIVEAU_MALADIES;
+    }
+
     public function creerMessage(string $texte)
     {
         $this->messages[] = $texte;
@@ -116,7 +140,7 @@ class Jeu {
             $provision = $this->provisions[$id_provision];
             $animal = $this->animaux[$id_animal];
 
-            $animal->consommer($provision);
+            $animal->consommer($provision, $this->maladiesActives());
             
             unset($this->provisions[$id_provision]);
         }
@@ -152,8 +176,22 @@ class Jeu {
         $this->jours++;
         $this->points = self::NB_POINTS;
 
+        $niveauAvant = $this->getNiveau();
+
         foreach ($this->animaux as $animal) {
             $animal->vieillir();
+
+            if ($animal->estVivant()) {
+                $this->experience += self::XP_PAR_ANIMAL;
+            }
+        }
+
+        if ($this->getNiveau() > $niveauAvant) {
+            $this->creerMessage('Niveau ' . $this->getNiveau() . ' atteint !');
+
+            if ($this->getNiveau() == self::NIVEAU_MALADIES) {
+                $this->creerMessage('Attention : les provisions peuvent maintenant rendre vos animaux malades.');
+            }
         }
     }
 

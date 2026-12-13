@@ -12,6 +12,8 @@
 
         <span class="text-secondary"><strong class="text-body"><?= $jeu->getPoints() ?></strong> point(s)</span>
 
+        <span class="text-secondary">Niveau <strong class="text-body"><?= $jeu->getNiveau() ?></strong> (<?= $jeu->getExperienceDansNiveau() ?>/<?= Jeu::XP_PAR_NIVEAU ?> exp)</span>
+
         <?php if ($jeu->aAssezDePoints(Enum\Action::CreerAnimal->points())): ?>
             <form class="d-flex gap-2" action="index.php?action=<?= Enum\Action::CreerAnimal->value ?>" method="post">
                 <input type="text" class="form-control" name="nom" placeholder="Nom" required>

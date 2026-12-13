@@ -96,10 +96,11 @@ class Animal {
     }
 
 
-    public function consommer(Provision $provision): bool
+    public function consommer(Provision $provision, bool $maladiesActives = true): bool
     {
         // chancePourri = nombre de chance sur 10 que la provision soit pourrie
-        $estPourrie = rand(1, 10) <= $provision->getChancePourri();
+        // (tant que les maladies ne sont pas actives, une provision n'est jamais pourrie)
+        $estPourrie = $maladiesActives && rand(1, 10) <= $provision->getChancePourri();
 
         if ($estPourrie) {
             $maladies = $provision->getMaladiesPossibles();
