@@ -1,5 +1,15 @@
-- comment on retire/ajoute des points de vie (idem autres stats)
-- comment on augmente les tours ?
-- comment on utilise les points ?
-- comment on les nourrit ? etc...
-- comment on gère la nuit ?
+A faire :
+- refuser côté serveur les actions sur un animal mort (caresser, soigner, nourrir) : seul l'affichage cache les boutons
+- nom des bébés : "Rex Junior Junior" possible, garder "Rex Junior" ou numéroter ?
+- équilibrage à tester en vrai : fatigue du trésor, perte de santé des maladies, vitesse des niveaux
+- décider du sort de l'ancien dossier ../tamagochi
+
+Fait :
+- plantages corrigés (Coca, action inconnue, données de formulaire absentes)
+- provisions pourries (X chances sur 10) et maladies (effets chaque nuit)
+- niveau et expérience (maladies à partir du niveau 3)
+- monnaie (10 pièces par nuit, bonus à chaque dizaine de niveaux)
+- chercher un trésor
+- pharmacie (médicament et boosts, achat avec des pièces)
+- fertilité et maximum de 6 animaux vivants
+- affichage en Bootstrap 5.3
